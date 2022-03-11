@@ -84,6 +84,8 @@ ssl_key=/home/naarm/ssl2021/naarm2021.key
   CREATE USER 'naarmpu'@'localhost' IDENTIFIED BY 'YourPassword';
   
   GRANT ALL PRIVILEGES ON * . * TO 'naarmpu'@'localhost';
+
+  FLUSH PRIVILEGES;
   ```
 
 
