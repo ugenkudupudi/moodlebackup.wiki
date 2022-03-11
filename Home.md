@@ -3,29 +3,47 @@
 Source: 
 
 ## Setup the Replication Source Configuration and Binary Logging
-### Open /etc/my.cnf
-### Add below lines
+* Open `/etc/my.cnf`
+* Add below lines under `[mysqld]` to enable binary logging and syncing
+ 
+  ```
+  log_bin
 
-> `log_bin`
+  server_id=2
 
-> `server_id=2`
+  innodb_flush_log_at_trx_commit=1
 
-> `innodb_flush_log_at_trx_commit=1`
+  sync_binlog=1
+  ```
 
-> `sync_binlog=1`
+* Enable SSL communication for data encryption under `[mysqld]`
 
-## Restart MySQL server 
-`service mysqld restart`
+  ```
+  ssl_ca=/root/ssl2021/naarm2021ca.crt
 
-## Check if binary logging is enabled (Value: ON) and server ID is set
-`mysql> SHOW GLOBAL variables like 'log_bin';`
-`mysql> SHOW GLOBAL variables like 'server_id';`
+  ssl_cert=/root/ssl2021/naarm2021.pem
+
+  ssl_key=/root/ssl2021/naarm2021.key
+  ```
+
+* Restart MySQL server 
+
+  `service mysqld restart`
+
+* Check if binary logging is enabled (Value: ON) and server ID is set
+
+  ```
+  mysql> SHOW GLOBAL variables like 'log_bin';
+
+  mysql> SHOW GLOBAL variables like 'server_id';
+  ```
 
 ##
 
-`CREATE USER 'repl'@'%.naarm.org.in' IDENTIFIED BY 'Naarm123#';`
-`GRANT REPLICATION SLAVE ON *.* TO 'repl'@'%.naarm.org.in';`
-
+```
+CREATE USER 'repl'@'%.naarm.org.in' IDENTIFIED BY 'Naarm123#';
+GRANT REPLICATION SLAVE ON *.* TO 'repl'@'%.naarm.org.in';
+```
 
 ## On the replica server setup Replica Configuration under [mysqld]
 ### Open /etc/mysql/my.cnf and add the following lines
