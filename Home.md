@@ -10,6 +10,9 @@ https://www.digitalocean.com/community/tutorials/how-to-set-up-replication-in-my
 https://dev.mysql.com/doc/refman/8.0/en/replication-howto-masterstatus.html
 ```
 
+```
+https://docs.ansible.com/ansible/latest/collections/community/mysql/mysql_replication_module.html#ansible-collections-community-mysql-mysql-replication-module
+```
 
 ## Setup the Replication Source Configuration and Binary Logging
 * Open `/etc/my.cnf`
