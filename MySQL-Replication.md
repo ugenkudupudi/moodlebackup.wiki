@@ -86,9 +86,11 @@ ssl_key=/home/naarm/ssl2021/naarm2021.key
 `
 ## Helpful commands
 
-`$ systemctl list-unit-files | grep mysq`
+* List MySQL service
+```
+$ systemctl list-unit-files | grep mysql
+```
 
-`https://dev.mysql.com/doc/refman/8.0/en/replication-howto-masterstatus.html`
 
 * Create user
   ```
