@@ -109,8 +109,18 @@ GRANT REPLICATION SLAVE ON *.* TO 'repl'@'%.naarm.org.in';
 
   FLUSH PRIVILEGES;
   ```
-* Rsync setup
+### Rsync setup
 
+* Open crontab
+  ```
+  crontab -u naarm -e
+  ```
+* Schedule midnight every saturday
+  ```
+  0 0 * * 6 /home/naarm/rsync.sh
+
+  ```
+* Open $HOME/rsync.sh
   ```
    logfile=/tmp/rsync.log
    remote_serverip=192.168.10.9
