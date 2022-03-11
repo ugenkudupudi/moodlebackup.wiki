@@ -34,12 +34,18 @@ Source: https://www.digitalocean.com/community/tutorials/how-to-set-up-replicati
 * Check if binary logging is enabled (Value: ON) and server ID is set
 
   ```
+  SHOW GLOBAL variables like 'log_bin';
+  ```
+  ```
   mysql> SHOW GLOBAL variables like 'log_bin';
   +---------------+-------+
   | Variable_name | Value |
   +---------------+-------+
   | log_bin       | ON    |
   +---------------+-------+
+  ```
+  ```
+  SHOW GLOBAL variables like 'server_id';
   ```
   ```
   mysql> SHOW GLOBAL variables like 'server_id';
