@@ -13,8 +13,9 @@ https://dev.mysql.com/doc/refman/8.0/en/replication-howto-masterstatus.html
 ```
 https://docs.ansible.com/ansible/latest/collections/community/mysql/mysql_replication_module.html#ansible-collections-community-mysql-mysql-replication-module
 ```
+## Master Configuration
 
-## Setup the Replication Source Configuration and Binary Logging
+### Setup the Replication Source Configuration and Binary Logging
 * Open `/etc/my.cnf`
 * Add below lines under `[mysqld]` to enable binary logging and syncing
  
@@ -67,32 +68,40 @@ https://docs.ansible.com/ansible/latest/collections/community/mysql/mysql_replic
   +---------------+-------+
   ```
 
-##
+## Create the MySQL replication user
 
 ```
 CREATE USER 'repl'@'%.naarm.org.in' IDENTIFIED BY 'YourPassword';
 GRANT REPLICATION SLAVE ON *.* TO 'repl'@'%.naarm.org.in';
 ```
 
-## On the replica server setup Replica Configuration under [mysqld]
-### Open /etc/mysql/my.cnf and add the following lines
-`[mysqld]`
-`server_id=24`
+# Slave Setup
 
-'[client]
-ssl_ca=/home/naarm/ssl2021/naarm2021ca.crt
-ssl_cert=/home/naarm/ssl2021/naarm2021.pem
-ssl_key=/home/naarm/ssl2021/naarm2021.key
-`
+### On the replica server setup Replica Configuration under [mysqld]
+
+* Open /etc/mysql/my.cnf and add the following lines
+  ```
+  [mysqld]
+
+  server_id=24
+
+  [client]
+  ssl_ca=/home/naarm/ssl2021/naarm2021ca.crt
+  ssl_cert=/home/naarm/ssl2021/naarm2021.pem
+  ssl_key=/home/naarm/ssl2021/naarm2021.key
+  ```
+
 ## Helpful commands
 
 * List MySQL service
-```
-$ systemctl list-unit-files | grep mysql
-```
+  
+  ```
+  $ systemctl list-unit-files | grep mysql
+  ```
 
 
 * Create user
+  
   ```
   CREATE USER 'naarmpu'@'localhost' IDENTIFIED BY 'YourPassword';
   
