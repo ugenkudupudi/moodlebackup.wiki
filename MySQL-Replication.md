@@ -109,6 +109,19 @@ GRANT REPLICATION SLAVE ON *.* TO 'repl'@'%.naarm.org.in';
 
   FLUSH PRIVILEGES;
   ```
+* Rsync setup
+
+  ```
+   logfile=/tmp/rsync.log
+   remote_serverip=192.168.10.9
+   remote_user=root
+
+   echo `date` > $logfile
+   echo 'Sync HTML dir' >> $logfile
+   sudo rsync -aP $remote_user@$remote_serverip:/var/www/html /var/www >> $logfile
+   echo 'Sync Moodle Data dir' >> $logfile
+   sudo rsync -aP $remote_user@$remote_serverip:/var/www/moodledata /var/www >> $logfile
+  ```
 
 
 
