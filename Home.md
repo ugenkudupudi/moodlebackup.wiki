@@ -1,6 +1,10 @@
 # Setting up MySQL replication
 
-Source: https://www.digitalocean.com/community/tutorials/how-to-set-up-replication-in-mysql
+Sources: 
+
+```https://www.digitalocean.com/community/tutorials/how-to-set-up-replication-in-mysql```
+
+```https://dev.mysql.com/doc/refman/8.0/en/replication-howto-masterstatus.html```
 
 
 ## Setup the Replication Source Configuration and Binary Logging
