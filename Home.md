@@ -21,6 +21,9 @@ Source:
 4. Check if binary logging is enabled
 > 4.1 
 
+Helpful commands
+$ systemctl list-unit-files | grep mysq
+
 
 
 
