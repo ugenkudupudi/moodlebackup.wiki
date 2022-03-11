@@ -34,8 +34,19 @@ Source:
 
   ```
   mysql> SHOW GLOBAL variables like 'log_bin';
-
+  +---------------+-------+
+  | Variable_name | Value |
+  +---------------+-------+
+  | log_bin       | ON    |
+  +---------------+-------+
+  ```
+  ```
   mysql> SHOW GLOBAL variables like 'server_id';
+  +---------------+-------+
+  | Variable_name | Value |
+  +---------------+-------+
+  | server_id     | 2     |
+  +---------------+-------+
   ```
 
 ##
