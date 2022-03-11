@@ -59,7 +59,7 @@ Source: https://www.digitalocean.com/community/tutorials/how-to-set-up-replicati
 ##
 
 ```
-CREATE USER 'repl'@'%.naarm.org.in' IDENTIFIED BY 'Naarm123#';
+CREATE USER 'repl'@'%.naarm.org.in' IDENTIFIED BY 'YourPassword';
 GRANT REPLICATION SLAVE ON *.* TO 'repl'@'%.naarm.org.in';
 ```
 
@@ -81,7 +81,7 @@ ssl_key=/home/naarm/ssl2021/naarm2021.key
 
 * Create user
   ```
-  CREATE USER 'naarmpu'@'localhost' IDENTIFIED BY 'Collage#@1420';
+  CREATE USER 'naarmpu'@'localhost' IDENTIFIED BY 'YourPassword';
   
   GRANT ALL PRIVILEGES ON * . * TO 'naarmpu'@'localhost';
   ```
