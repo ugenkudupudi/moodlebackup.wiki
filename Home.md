@@ -1,6 +1,7 @@
 # Setting up MySQL replication
 
-Source: 
+Source: https://www.digitalocean.com/community/tutorials/how-to-set-up-replication-in-mysql
+
 
 ## Setup the Replication Source Configuration and Binary Logging
 * Open `/etc/my.cnf`
@@ -71,5 +72,17 @@ ssl_key=/home/naarm/ssl2021/naarm2021.key
 `$ systemctl list-unit-files | grep mysq`
 
 `https://dev.mysql.com/doc/refman/8.0/en/replication-howto-masterstatus.html`
+
+* Create user
+  ```
+  CREATE USER 'naarmpu'@'localhost' IDENTIFIED BY 'Collage#@1420';
+  
+  GRANT ALL PRIVILEGES ON * . * TO 'naarmpu'@'localhost';
+  ```
+
+
+
+
+
 
 
